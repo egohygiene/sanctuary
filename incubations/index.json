@@ -1,5 +1,18 @@
 {
   "schema_version": "sanctuary.index/v1",
   "repository": "egohygiene/sanctuary",
-  "incubations": []
+  "incubations": [
+    {
+      "id": "bake-target-contexts",
+      "title": "Bake target contexts for a local base image",
+      "state": "exploring",
+      "owner": "szmyty",
+      "path": "incubations/bake-target-contexts",
+      "candidate_destinations": [
+        "egohygiene/realm",
+        "egohygiene/relay"
+      ],
+      "updated_at": "2026-11-30"
+    }
+  ]
 }
