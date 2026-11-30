@@ -99,3 +99,13 @@ Cleanup must preserve enough information to answer:
 4. What evidence was produced?
 5. Why did it graduate, stop, or fail?
 6. Where does durable work live now?
+
+## Build-orchestration investigations
+
+The [Bake target-context investigation](../incubations/bake-target-contexts/README.md)
+records the available source, selected builder/context, reproducible graph and
+smoke checks, platform limits, and separate-build alternatives for issue13.
+Its fixture lives under its indexed incubation rather than becoming a second
+repository architecture or production build pipeline. Preserve the original
+application source/log absence as an explicit limitation; a synthetic pass
+cannot establish application ownership or runtime compatibility.

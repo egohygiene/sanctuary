@@ -1,0 +1,88 @@
+{
+  "schema_version": "sanctuary.bake-context-evidence/v1-experiment",
+  "status": "observed local experiment; no graduation or application ownership decision",
+  "observed_at": "2026-11-30T06:58:57.398653+00:00",
+  "issue": "https://github.com/egohygiene/sanctuary/issues/13",
+  "inspected_main": "0db2d923e110e49dec823c486ec4084d266f3627",
+  "source_findings": {
+    "existing_bake_compose_dockerfiles": "none in inspected main",
+    "matchering_target": "not found",
+    "original_orchestration_document": "not found in inspected main or open PR14",
+    "original_error_log": "unavailable; no current application defect asserted"
+  },
+  "toolchain": {
+    "docker_client": "28.4.0",
+    "docker_engine": "28.4.0",
+    "buildx": "0.31.0",
+    "buildkit": "0.24.0",
+    "docker_context": "default",
+    "builder_driver": "docker",
+    "worker_platform": "linux/amd64"
+  },
+  "fixture_sha256": {
+    "docker-bake.hcl": "644fe8e7de97a76bb59d29c07bb42fe56e4c2b4660b64e58d20b0d422679caa9",
+    "base.Dockerfile": "dac72521ccee7879f09cc678aa0910337f157aefa83857a1dbb130202075bc58",
+    "consumer.Dockerfile": "f963b51487aa487852f86d819ceadce00642bf90fbc26746bdf7cdb016a1259b",
+    "base-marker.txt": "d2e52708fe5e3f37e1c3d841143a1302b6a071a29d66dd8ebcb9be469ab6b25e",
+    "consumer-marker.txt": "2c7e668e5187e56dd8a1d3bd526de8d5ea4705b5bb6204af2db2429c15e23c1c",
+    "smoke.py": "776a4a82298c18e5af8cb80a4cd53ebd16da162c80992f32ed0c9941f388a77b",
+    ".dockerignore": "744a1502c1d7ad664e0677975e40beb6cf6abfe3f49da5311af22b109a50af68"
+  },
+  "checks": [
+    {
+      "command": "docker buildx bake --print",
+      "result": "pass",
+      "observed": {
+        "consumer.contexts.base": "target:base",
+        "base.platforms": [
+          "linux/amd64"
+        ],
+        "consumer.platforms": [
+          "linux/amd64"
+        ]
+      }
+    },
+    {
+      "command": "docker buildx bake --progress=plain",
+      "result": "pass",
+      "output": "local downstream filesystem; no external base pull"
+    },
+    {
+      "command": "python3 incubations/bake-target-contexts/smoke.py",
+      "result": "pass",
+      "observed": "actual graph, actual downstream build, and exact base/consumer marker bytes"
+    },
+    {
+      "control": "removed-base-binding",
+      "result": "pass",
+      "observed_exit": 1,
+      "build": "not-run; graph refused before build"
+    },
+    {
+      "control": "mismatched-platform",
+      "result": "pass",
+      "observed_exit": 1,
+      "build": "not-run; graph refused before build"
+    },
+    {
+      "command": "python3 tools/validate_incubations.py --include-examples",
+      "result": "pass",
+      "registered_incubations": 1
+    },
+    {
+      "command": "python3 -m unittest discover --start-directory tests --verbose",
+      "result": "pass",
+      "tests": 8
+    }
+  ],
+  "not_run": [
+    "Original matchering/app target or unavailable historical error",
+    "Separate-build load/archive/registry handoffs",
+    "Docker Desktop and native cross-architecture runtime",
+    "Multi-platform image distribution or registry publication"
+  ],
+  "review_questions": [
+    "Should a later reusable build-context adapter graduate to Realm or Relay, or should this remain a local investigation?"
+  ],
+  "privacy": "Synthetic repository-owned MIT fixture only; no application source, private configuration, machine paths, credentials or raw logs retained."
+}
