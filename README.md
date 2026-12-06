@@ -64,6 +64,12 @@ For legacy repository fragments, use the [provenance-first intake profile](docs/
 to retain competing versions, explicit source and rights evidence, candidate
 owners and retirement-review gates without importing private material.
 
+## Current experiments
+
+- [Bake target contexts](incubations/bake-target-contexts/README.md) — a synthetic,
+  local-only base/downstream build graph with reproducible smoke evidence.
+  Ownership and graduation remain pending.
+
 ## Repository map
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — ownership and ecosystem boundaries.
