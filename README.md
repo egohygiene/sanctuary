@@ -60,6 +60,12 @@ requires a separate organization decision.
 See the [incubation lifecycle](docs/incubation-lifecycle.md) for state
 transitions, graduation, rejection, and archival rules.
 
+## Current experiments
+
+- [Bake target contexts](incubations/bake-target-contexts/README.md) — a synthetic,
+  local-only base/downstream build graph with reproducible smoke evidence.
+  Ownership and graduation remain pending.
+
 ## Repository map
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — ownership and ecosystem boundaries.
